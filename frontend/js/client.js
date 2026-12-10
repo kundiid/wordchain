@@ -17,7 +17,7 @@ const cancelPlayerName = document.getElementById('cancelPlayerName');
 const savePlayerName = document.getElementById('savePlayerName');
 const roomCode = document.getElementById('roomCodeValue');
 const leaveRoomButton =document.getElementById('leaveRoomButton')
-
+const joinRoomButton = document.getElementById('pridružiSeSobi')
 registerButton.addEventListener('click', ()=>{
     const ime = imeInput.value.trim();
     if (!ime) {
@@ -86,6 +86,8 @@ savePlayerName.addEventListener('click',()=>{
 leaveRoomButton.addEventListener('click' , ()=>{
     socket.emit('leaveRoom');
 })
+
+
 
 
 

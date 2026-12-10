@@ -1,10 +1,10 @@
 :root {
   --bg: #f4e7cc;
-  --surface: #f4e7cc;
+  --surface: #fff8e9;
   --surface-soft: var(--surface);
-  --border: #171717;
-  --text: #171717;
-  --muted: #4a4a4a;
+  --border: #25221c;
+  --text: #25221c;
+  --muted: #625c50;
   --purple: #c6b7ff;
   --purple-light: #171717;
   --orange: #ffbd59;
@@ -455,7 +455,8 @@ h1::before {
 
 body {
   color: var(--text);
-  font-family: "Arial Black", Arial, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
   background-color: var(--bg);
   background-image:
     radial-gradient(rgba(23, 23, 23, 0.13) 1px, transparent 1px);
@@ -467,9 +468,9 @@ body {
   min-height: 0;
   padding: 60px 28px 30px;
   border: 3px solid var(--text);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--surface);
-  box-shadow: 9px 9px 0 var(--text);
+  box-shadow: 7px 7px 0 var(--text);
   backdrop-filter: none;
   transition: background-color 220ms ease;
 }
@@ -791,6 +792,8 @@ h1::before {
   min-height: 46px;
   justify-content: center;
   margin-top: 3px;
+  font: inherit;
+  font-weight: 900;
   background: #ffdf57;
 }
 
@@ -824,7 +827,7 @@ h1::before {
   border: 2px solid var(--text);
   border-radius: 7px;
   padding: 10px 12px;
-  background: #bca9ff;
+  background: #ffdf57;
   box-shadow:2px 2px 0 var(--text);
 }
 
@@ -868,7 +871,7 @@ h1::before {
   border: 3px solid var(--text);
   border-radius: 7px;
   padding: 12px;
-  background: #cbbaff;
+  background: #ffe982;
   box-shadow: 4px 4px 0 var(--text);
 }
 
@@ -1133,13 +1136,19 @@ h1::before {
 @media (max-width: 620px) {
   body {
     align-items: center;
-    padding: 12px;
+    padding: 10px;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .game-shell {
-    width: calc(100vw - 30px);
-    padding: 60px 20px 24px;
-    box-shadow: 6px 6px 0 var(--text);
+    width: 100%;
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 64px 14px 18px;
+    border-width: 2px;
+    border-radius: 9px;
+    box-shadow: 3px 3px 0 var(--text);
   }
 
   h1 {
@@ -1152,9 +1161,9 @@ h1::before {
   }
 
   .game-shell > header {
-    top: 17px;
-    left: 19px;
-    right: 19px;
+    top: 14px;
+    left: 14px;
+    right: 14px;
   }
 
   .registration-card,
@@ -1175,7 +1184,9 @@ h1::before {
   }
 
   .room-lobby {
-    padding: 14px;
+    padding: 12px;
+    border-width: 1px;
+    box-shadow: 2px 2px 0 var(--text);
   }
 
   .room-lobby-header {
@@ -1198,6 +1209,25 @@ h1::before {
 }
 
 @media (max-width: 370px) {
+  body {
+    padding: 8px;
+  }
+
+  .game-shell {
+    min-height: 0;
+    padding: 58px 10px 14px;
+    box-shadow: 3px 3px 0 var(--text);
+  }
+
+  .game-shell > header {
+    left: 10px;
+    right: 10px;
+  }
+
+  .connection {
+    max-width: 90px;
+  }
+
   .join-room-controls {
     grid-template-columns: 1fr;
   }
@@ -1217,6 +1247,20 @@ h1::before {
   .team-panel {
     gap: 9px;
     padding: 9px;
+  }
+
+  .team-panel,
+  .create-room-form,
+  .join-room,
+  .room-code-panel,
+  .name-change-form.is-open {
+    border-width: 2px;
+    box-shadow: 1px 1px 0 var(--text);
+  }
+
+  .room-code,
+  #ime {
+    box-shadow: 1px 1px 0 var(--text);
   }
 
   .name-change-form {
@@ -1292,15 +1336,15 @@ h1::before {
   .game-shell {
     padding-right: 14px;
     padding-left: 14px;
-    border-width: 2px;
-    box-shadow: 3px 3px 0 var(--text);
+    border-width: 3px;
+    box-shadow: 5px 5px 0 var(--text);
   }
 
   .room-lobby {
     gap: 12px;
-    border-width: 2px;
     padding: 10px;
-    box-shadow: 3px 3px 0 var(--text);
+    border-width: 2px;
+    box-shadow: 4px 4px 0 var(--text);
   }
 
   .create-room-form,
@@ -1308,7 +1352,7 @@ h1::before {
   .room-code-panel,
   .team-panel {
     border-width: 2px;
-    box-shadow: 2px 2px 0 var(--text);
+    box-shadow: 3px 3px 0 var(--text);
   }
 
   .create-room-form {
@@ -1327,14 +1371,27 @@ h1::before {
     padding: 10px;
   }
 
+  .room-choice {
+    border-width: 2px;
+    box-shadow: 4px 4px 0 var(--text);
+  }
+
   .room-code,
   #ime {
-    box-shadow: 2px 2px 0 var(--text);
+    border-width: 2px;
+    box-shadow: 3px 3px 0 var(--text);
+  }
+
+  #registriraj,
+  .edit-name-button {
+    border-width: 2px;
+    box-shadow: 4px 4px 0 var(--text);
   }
 
   .room-lobby-button,
   .join-button {
-    box-shadow: 2px 2px 0 var(--text);
+    border-width: 2px;
+    box-shadow: 3px 3px 0 var(--text);
   }
 
   .name-change-form {
@@ -1345,7 +1402,7 @@ h1::before {
   .name-change-form.is-open {
     border-width: 2px;
     padding: 10px;
-    box-shadow: 2px 2px 0 var(--text);
+    box-shadow: 3px 3px 0 var(--text);
   }
 
   .game-shell button:hover,
@@ -1366,5 +1423,19 @@ h1::before {
     transform: translate(4px, 4px);
     background: #aa96ef;
     box-shadow: 1px 1px 0 var(--text);
+  }
+}
+
+@media (hover: none) {
+  .game-shell button:hover:not(:active),
+  .game-shell summary.room-choice:hover:not(:active) {
+    transform: none;
+    box-shadow: 3px 3px 0 var(--text);
+  }
+}
+
+@media (max-width: 620px) and (max-height: 560px) {
+  body {
+    align-items: start;
   }
 }
