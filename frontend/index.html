@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordchain</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header>
+      <h1>Wordchain</h1>
+      <p id="stanje" class="connection">Spajanje...</p>
+    </header>
+
+    <section id="registracija" class="registration-card">
+      <p class="eyebrow">Igra riječi</p>
+      <h2>Daj trag, gledaj cirkus</h2>
+      <p class="subtitle">Unesi svoje ime i pridruži se igri.</p>
+
+      <div class="registration-row">
+        <input type="text" id="ime" placeholder="Unesite svoje ime" maxlength="24" autocomplete="nickname">
+        <p id="registracijskaPoruka" class="error" role="alert"></p>
+        <button id="registriraj" type="button">Registriraj se</button>
+      </div>
+  
+    </section>
+
+    <section id="menu" class="lobby-card" hidden>
+      <div class="player-name-row">
+        <h2 id="playerName"></h2>
+        <button class="edit-name-button" id="urediIme" type="button" aria-label="Promijeni ime" title="Promijeni ime">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="nameChangeForm" class="name-change-form" >
+        <label for="newPlayerName">Novo ime</label>
+        <input class="room-code" id="newPlayerName" name="name" type="text" maxlength="24" autocomplete="nickname" placeholder="Unesi novo ime">
+        <p id="nameChangeMessage" class="error" role="alert"></p>
+        <div class="name-change-actions">
+          <button class="room-lobby-button save-name-button" id="savePlayerName" type="button">Spremi</button>
+          <button class="room-lobby-button cancel-name-button" id="cancelPlayerName" type="button">Odustani</button>
+        </div>
+      </form>
+      <span id="playerId" class="visually-hidden"></span>
+
+      <div class="lobby-actions">
+        <details class="create-room-details">
+          <summary class="room-choice create-room" id="kreirajSobu">
+            <span class="room-choice-icon" aria-hidden="true">+</span>
+            <span class="room-choice-label">Kreiraj sobu</span>
+            <span class="room-choice-arrow" aria-hidden="true">→</span>
+          </summary>
+          <form class="create-room-form">
+            <label for="brojRundi">Broj rundi</label>
+            <input class="room-code" id="brojRundi" name="totalRounds" type="number" min="1" max="10" step="1" placeholder="npr. 5" required>
+            <p id="porukaRundi" class="error" role="alert" ></p>
+            <p class="create-room-note">Tvoj igrački profil dodaje se automatski. Kod sobe se generira sam.</p>
+            <button class="room-choice create-room-submit" id="potvrdiKreiranjeSobe" type="button">Potvrdi i kreiraj</button>
+          </form>
+        </details>
+
+        <div class="join-room">
+          <div class="join-room-heading">
+            <span class="room-choice-icon join-icon" aria-hidden="true">↗</span>
+            <span class="room-choice-label">Pridruži se sobi</span>
+          </div>
+          <label class="visually-hidden" for="kodSobe">Kod sobe</label>
+          <div class="join-room-controls">
+            <input class="room-code" type="text" id="kodSobe" placeholder="Unesi kod sobe" autocomplete="off">
+            <button class="room-choice join-button" id="spojiUSobu" type="button">Pridruži se</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roomLobby" class="room-lobby" aria-labelledby="roomLobbyTitle" hidden>
+      <header class="room-lobby-header">
+        <h2 id="roomLobbyTitle">Lobby</h2>
+      </header>
+
+      <div class="room-code-panel">
+        <div class="room-code-details">
+          <span class="room-section-label">Kod sobe</span>
+          <strong id="roomCodeValue" class="room-code-value">------</strong>
+        </div>
+        <button id="copyRoomCode" class="room-lobby-button copy-room-code" type="button">
+          Kopiraj kod
+        </button>
+      </div>
+
+      <section class="room-players-panel" aria-labelledby="roomPlayersTitle">
+        <div class="room-players-heading">
+          <h3 id="roomPlayersTitle">Igrači</h3>
+          <span id="roomPlayerCount" class="room-player-count">1 / 8</span>
+        </div>
+      </section>
+
+      <section class="team-selection" aria-labelledby="teamSelectionTitle">
+        <div class="team-selection-heading">
+          <h3 id="teamSelectionTitle">Odaberi tim</h3>
+        </div>
+
+        <div class="team-panels">
+          <section class="team-panel red-team" aria-labelledby="redTeamTitle">
+            <header class="team-panel-header">
+              <span class="team-color-mark" aria-hidden="true"></span>
+              <h4 id="redTeamTitle">Crveni tim</h4>
+            </header>
+            <ul id="redTeamPlayerList" class="team-player-list">
+              <li class="team-empty">Prazno</li>
+            </ul>
+            <button id="joinRedTeam" class="room-lobby-button team-join-button" type="button">
+              Pridruži se
+            </button>
+          </section>
+
+          <section class="team-panel blue-team" aria-labelledby="blueTeamTitle">
+            <header class="team-panel-header">
+              <span class="team-color-mark" aria-hidden="true"></span>
+              <h4 id="blueTeamTitle">Plavi tim</h4>
+            </header>
+            <ul id="blueTeamPlayerList" class="team-player-list">
+              <li class="team-empty">Prazno</li>
+            </ul>
+            <button id="joinBlueTeam" class="room-lobby-button team-join-button" type="button">
+              Pridruži se
+            </button>
+          </section>
+        </div>
+      </section>
+
+      <p id="hostActionNote" class="host-action-note">Host pokreće igru.</p>
+
+      <div class="room-lobby-actions">
+        <button id="startGameButton" class="room-lobby-button start-game-button" type="button">
+          Pokreni igru
+        </button>
+        <button id="leaveRoomButton" class="room-lobby-button leave-room-button" type="button">
+          Napusti sobu
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>
