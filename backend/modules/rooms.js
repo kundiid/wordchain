@@ -22,6 +22,8 @@ function generateUniqueRoomCode(){
 
 }
 
+
+
 function createRoom(player,totalRounds){
   const code = generateUniqueRoomCode();
 
@@ -38,5 +40,19 @@ function createRoom(player,totalRounds){
   return rooms[code];
 }
 
+function addPlayerToRoom(player, roomCode){
+  const room = rooms[roomCode];
+  if (!room) return null;
 
-module.exports = {rooms, createRoom};
+  if (room.players[player.id]) return room;
+
+  if (Object.keys(room.players).length >= 8) {
+    return null;
+  }
+
+  room.players[player.id] = player;
+
+  return room;
+}
+
+module.exports = {rooms, createRoom, addPlayerToRoom};

@@ -1,3 +1,4 @@
+
 const socket= io();
 const stanje = document.getElementById('stanje');
 const imeInput = document.getElementById('ime');
@@ -11,13 +12,29 @@ const brojRundi= document.getElementById('brojRundi');
 const commitRoomCreation= document.getElementById('potvrdiKreiranjeSobe');
 const porukaRundi = document.getElementById('porukaRundi');
 const roomLobby=document.getElementById('roomLobby');
-const urediIme = document.getElementById('urediIme')
+const urediIme = document.getElementById('urediIme');
+const createRoomDetails = document.querySelector('.create-room-details');;
 const nameChangeForm = document.getElementById('nameChangeForm');
 const cancelPlayerName = document.getElementById('cancelPlayerName');
 const savePlayerName = document.getElementById('savePlayerName');
 const roomCode = document.getElementById('roomCodeValue');
 const leaveRoomButton =document.getElementById('leaveRoomButton')
-const joinRoomButton = document.getElementById('pridružiSeSobi')
+const joinRoomButton = document.getElementById('pridružiSeSobi');
+const joinRoomErrorMessage = document.getElementById('porukaPridružiSeSobi');
+const copyRoomCodeButton = document.getElementById('copyRoomCode');
+const numberOfPlayers = document.getElementById('numberOfPlayers');
+
+joinRoomButton.addEventListener('click' , ()=>{
+    const joinRoomCode = document.getElementById('kodSobeZaPridruživanje').value.trim().toUpperCase();
+    joinRoomErrorMessage.textContent = '';
+    socket.emit('joinRoom', {joinRoomCode});
+    
+})
+
+copyRoomCodeButton.addEventListener('click', async ()=>{
+    await navigator.clipboard.writeText(roomCode.textContent);
+})
+
 registerButton.addEventListener('click', ()=>{
     const ime = imeInput.value.trim();
     if (!ime) {
@@ -27,6 +44,13 @@ registerButton.addEventListener('click', ()=>{
     }
     errorMessage.textContent = '';
     socket.emit('registerPlayer', {name: ime});
+})
+
+createRoomDetails.addEventListener('toggle' , ()=>{
+    if(!createRoomDetails.open) {
+        porukaRundi.textContent = '';
+        brojRundi.value =null;
+    }
 })
 
 imeInput.addEventListener('keydown', (event) => {
@@ -91,6 +115,7 @@ leaveRoomButton.addEventListener('click' , ()=>{
 
 
 
+
 //primanje 
 
 socket.on('playerRegistered', (data)=>{
@@ -103,23 +128,43 @@ socket.on('playerRegistered', (data)=>{
 socket.on('registrationError', (data) => {
     errorMessage.textContent = data.message;
 });
+socket.on('joinRoomError',(data)=>{
+    joinRoomErrorMessage.textContent = data.errorMessage;
+})
 
 socket.on('roomCreationError', (data)=>{
     porukaRundi.textContent=data.errorMessage;
 });
 
 socket.on('roomCreated',(data)=>{
-    roomCode.textContent =data.code;
+    roomCode.textContent = data.code;
+    numberOfPlayers.textContent = data.numberOfPlayers;
     uiEffects.transitionScreens(menu, roomLobby);
 })
 
 socket.on('playerNameChanged', (data)=>{
     infoName.textContent=data.newPlayerName
     nameChangeForm.classList.remove('is-open');
+   
+})
+
+socket.on('playerJoinedRoom',(data)=>{
+    roomCode.textContent = data.code;
+    uiEffects.transitionScreens(menu, roomLobby);
+})
+
+socket.on('roomPlayerCounterUpdated',(data)=>{
+        numberOfPlayers.textContent = data.numberOfPlayers;
 
 })
 
+socket.on('roomActionBlocked', (data) => {
+    alert(data.message);
+});
 
+socket.on('registratinActionBlocked', (data)=>{
+    alert(data.message);
+})
 socket.on('roomLeaved' , ()=>{
     uiEffects.transitionScreens(roomLobby, menu, 150);
 })

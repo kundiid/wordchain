@@ -70,8 +70,10 @@
           </div>
           <label class="visually-hidden" for="kodSobe">Kod sobe</label>
           <div class="join-room-controls">
-            <input class="room-code" type="text" id="kodSobe" placeholder="Unesi kod sobe" autocomplete="off">
+            <input class="room-code" type="text" id="kodSobeZaPridruživanje" placeholder="Unesi kod sobe" autocomplete="off" maxlength="6" >
             <button class="room-choice join-button" id="pridružiSeSobi" type="button">Pridruži se</button>
+           <p id="porukaPridružiSeSobi" class="error" role="alert" ></p>
+
           </div>
         </div>
       </div>
@@ -95,7 +97,7 @@
       <section class="room-players-panel" aria-labelledby="roomPlayersTitle">
         <div class="room-players-heading">
           <h3 id="roomPlayersTitle">Igrači</h3>
-          <span id="roomPlayerCount" class="room-player-count">1 / 8</span>
+          <span id="roomPlayerCount" class="room-player-count"><span id="numberOfPlayers">1</span> / 8</span>
         </div>
       </section>
 
@@ -109,11 +111,12 @@
             <header class="team-panel-header">
               <span class="team-color-mark" aria-hidden="true"></span>
               <h4 id="redTeamTitle">Crveni tim</h4>
+              <span id="redTeamCount" class="team-player-count">0 / 4</span>
             </header>
-            <ul id="redTeamPlayerList" class="team-player-list">
+            <ul id="redTeamPlayerList" class="team-player-list" aria-live="polite">
               <li class="team-empty">Prazno</li>
             </ul>
-            <button id="joinRedTeam" class="room-lobby-button team-join-button" type="button">
+            <button id="joinRedTeam" class="room-lobby-button team-join-button" type="button" aria-pressed="false">
               Pridruži se
             </button>
           </section>
@@ -122,12 +125,13 @@
             <header class="team-panel-header">
               <span class="team-color-mark" aria-hidden="true"></span>
               <h4 id="blueTeamTitle">Plavi tim</h4>
+              <span class="team-player-count">0 / 4</span>
             </header>
             <ul id="blueTeamPlayerList" class="team-player-list">
               <li class="team-empty">Prazno</li>
             </ul>
-            <button id="joinBlueTeam" class="room-lobby-button team-join-button" type="button">
-              Pridruži se
+            <button class="room-lobby-button team-join-button" type="button" disabled>
+              Uskoro
             </button>
           </section>
         </div>
@@ -148,6 +152,7 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/effects.js"></script>
+  <script src="/js/team-preview.js"></script>
   <script src="/js/client.js"></script>
 </body>
 </html>

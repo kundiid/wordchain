@@ -1,4 +1,26 @@
 window.uiEffects = {
+    slideIn(element) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        element.classList.add('team-player-slide-in');
+        element.addEventListener('animationend', () => {
+            element.classList.remove('team-player-slide-in');
+        }, {once: true});
+    },
+
+    dropOut(element, onComplete) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            onComplete();
+            return;
+        }
+
+        element.classList.add('team-player-drop-out');
+        element.addEventListener('animationend', () => {
+            element.classList.remove('team-player-drop-out');
+            onComplete();
+        }, {once: true});
+    },
+
     transitionScreens(currentScreen, nextScreen, delay = 0) {
         const startTransition = () => {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
